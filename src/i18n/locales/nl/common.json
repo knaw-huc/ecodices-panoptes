@@ -25,5 +25,14 @@
   "panoptes.noValue": "Geen waarde",
   "panoptes.yes": "Ja",
   "panoptes.no": "Nee",
-  "panoptes.mainSiteNavigation": "Hoofdnavigatie"
+  "panoptes.mainSiteNavigation": "Hoofdnavigatie",
+  "persons.title": "Personenregister",
+  "persons.search": "Zoeken",
+  "persons.searchPlaceholder": "Naam van auteur...",
+  "persons.role": "Rol",
+  "persons.filterByRole": "Filter personen op rol",
+  "persons.allRoles": "Alle",
+  "persons.initial": "Beginletter",
+  "persons.filterByLetter": "Filter personen op beginletter",
+  "persons.noResults": "Geen personen gevonden voor de geselecteerde filters."
 }

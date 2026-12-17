@@ -439,7 +439,68 @@ fieldset[class*="_group_"] > legend[class*="_label_"] {
 }
 
 
-.persons-list .persons-list-item {
+.persons-page .persons-filters {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.persons-page .persons-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.persons-page .persons-search label {
+    font-weight: 700;
+}
+
+.persons-page .persons-search input {
+    width: min(100%, 24rem);
+    padding: 0.4rem 0.55rem;
+    border: 1px solid var(--color-brand);
+    border-radius: 0.2rem;
+}
+
+.persons-page .persons-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.persons-page .persons-filter-label {
+    font-weight: 700;
+    margin-right: 0.5rem;
+}
+
+.persons-page .persons-filter-group button {
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--color-brand);
+    border-radius: 0.2rem;
+    background: transparent;
+    color: var(--color-brand);
+    cursor: pointer;
+}
+
+.persons-page .persons-filter-group button:not(:disabled):hover,
+.persons-page .persons-filter-group button[aria-pressed="true"] {
+    background: var(--color-brand);
+    color: var(--color-header-text);
+}
+
+.persons-page .persons-filter-group button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.persons-page .persons-filter-group button:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+}
+
+.persons-page .persons-list .persons-list-item {
     margin-bottom: 1rem;
 
     ul {
@@ -447,7 +508,7 @@ fieldset[class*="_group_"] > legend[class*="_label_"] {
     }
 }
 
-.role-label {
+.persons-page .role-label {
     display: inline-block;
     border-radius: .2rem;
     background-color: var(--color-support-001);
