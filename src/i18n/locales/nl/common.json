@@ -27,12 +27,10 @@
   "panoptes.no": "Nee",
   "panoptes.mainSiteNavigation": "Hoofdnavigatie",
   "persons.title": "Personenregister",
-  "persons.search": "Zoeken",
-  "persons.searchPlaceholder": "Naam van auteur...",
+  "persons.searchLabel": "Zoeken op naam",
   "persons.role": "Rol",
-  "persons.filterByRole": "Filter personen op rol",
-  "persons.allRoles": "Alle",
   "persons.initial": "Beginletter",
   "persons.filterByLetter": "Filter personen op beginletter",
-  "persons.noResults": "Geen personen gevonden voor de geselecteerde filters."
+  "persons.noResults": "Geen personen gevonden voor de geselecteerde filters.",
+  "persons.viewCodices": "Bekijk codices"
 }
