@@ -10,6 +10,32 @@ header {
     font-family: var(--font-serif);
 }
 
+/* Skip link: off-screen until it receives keyboard focus */
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1000;
+    padding: 0.6rem 1rem;
+    border-radius: 0.25rem;
+    background-color: #fff;
+    color: var(--color-brand-500);
+    font-weight: 700;
+    text-decoration: underline;
+    translate: 0 calc(-100% - 1rem);
+}
+
+.skip-link:focus {
+    translate: none;
+    outline: 3px solid var(--color-support-001);
+    outline-offset: 2px;
+}
+
+/* The skip-link target is focused by script; it is not an interactive control */
+[tabindex="-1"]:focus:not(:focus-visible) {
+    outline: none;
+}
+
 /* ------------------------------------------------------------------
    Detail screen overrides.
 
@@ -396,6 +422,50 @@ fieldset[class*="_group_"] > legend[class*="_label_"] {
 [id^="content-item-"] {
     scroll-margin-top: 2rem;
     border-left: 2px solid #4aa09a;
+}
+
+/* ------------------------------------------------------------------
+   Search results.
+
+   The results list is a grid of 1fr tracks (faceted-search-react). A 1fr track
+   cannot shrink below its content's min-content width, so the thumbnail and long
+   titles pushed cards past the viewport on small screens. minmax(0, …) lets the
+   tracks, and the cards inside them, shrink with the screen.
+   ------------------------------------------------------------------ */
+[class*="_results_"] {
+    min-width: 0;
+}
+
+ul:has(> li[class*="_card_"]) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+li[class*="_card_"] {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+[class*="_card_"] > [class*="_link_"] > [class*="_body_"] {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+[class*="_card_"] [class*="_title_"] h3,
+[class*="_card_"] [class*="_description_"] {
+    overflow-wrap: anywhere;
+}
+
+[class*="_card_"] [class*="_tags_"] {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+[class*="_card_"] [class*="_tag_"] {
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.2rem;
+    background-color: #EAD5B2;
+    color: var(--detail-value);
+    font-size: 0.8rem;
+    line-height: 1.5;
 }
 
 [class*="_card_"] > [class*="_link_"] > [class*="_body_"]:has(> [class*="_thumbnail_"]) {
