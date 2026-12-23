@@ -25,12 +25,16 @@
   "panoptes.noValue": "Geen waarde",
   "panoptes.yes": "Ja",
   "panoptes.no": "Nee",
-  "panoptes.mainSiteNavigation": "Hoofdnavigatie",
   "persons.title": "Personenregister",
   "persons.searchLabel": "Zoeken op naam",
   "persons.role": "Rol",
   "persons.initial": "Beginletter",
   "persons.filterByLetter": "Filter personen op beginletter",
   "persons.noResults": "Geen personen gevonden voor de geselecteerde filters.",
-  "persons.viewCodices": "Bekijk codices"
+  "persons.viewCodices": "Bekijk codices",
+  "panoptes.mainSiteNavigation": "Hoofdnavigatie",
+  "skipLink.label": "Ga naar hoofdinhoud",
+  "title.site": "eCodicesNL",
+  "title.search": "Handschriften zoeken",
+  "title.persons": "Personenindex"
 }
