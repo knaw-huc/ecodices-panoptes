@@ -439,20 +439,182 @@ fieldset[class*="_group_"] > legend[class*="_label_"] {
 }
 
 
-.persons-list .persons-list-item {
-    margin-bottom: 1rem;
+/* Fixed width: the root layout centres its children (align-items: center), which would
+   otherwise shrink the page to its content and make it jump whenever the results change */
+.persons-page {
+    width: 100%;
+    max-width: 1300px;
+}
 
-    ul {
-        margin-left: 1rem;
+.persons-page h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    /* Horizontal margin lines the title up with the padding of the facet column */
+    margin: 2rem 1rem 0;
+}
+
+/* Two-column layout, consistent with the Search page of panoptes-react (Search.module.css) */
+.persons-page .persons-search-layout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1300px;
+    margin-top: 2rem;
+
+    @media (width >= 64rem) {
+        flex-direction: row;
+        margin-bottom: 4rem;
+    }
+
+    @media (width >= 80rem) {
+        gap: 2.5rem;
     }
 }
 
-.role-label {
+.persons-page .persons-facets {
+    width: 100%;
+    padding-inline: 1rem;
+    padding-bottom: 1.5rem;
+
+    /* Fixed column width, so it does not change with the items of the role facet */
+    @media (width >= 64rem) {
+        flex: none;
+        width: 20rem;
+    }
+}
+
+/* Minimum height of 4 items (rows of 24px, see FilterFacetItems), so the facet does not jump when the number of roles changes */
+.persons-page .persons-role-facet [role="treegrid"] {
+    min-height: calc(4 * 24px);
+}
+
+.persons-page .persons-results {
+    flex-grow: 1;
+    min-width: 0;
+    padding-inline: 1rem;
+    padding-bottom: 5rem;
+}
+
+/* Letter buttons in a fixed grid (A–Z spans two cells: 28 cells = 4 rows of 7), so they fit the facet column */
+.persons-page .persons-letter-filter {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(2rem, 1fr));
+    gap: 0.35rem;
+
+    button:first-child {
+        grid-column: span 2;
+    }
+}
+
+.persons-page .persons-letter-filter button {
+    padding: 0.3rem 0;
+    border: 1px solid var(--color-brand);
+    border-radius: 0.2rem;
+    background: transparent;
+    color: var(--color-brand);
+    cursor: pointer;
+}
+
+.persons-page .persons-letter-filter button:not(:disabled):hover,
+.persons-page .persons-letter-filter button[aria-pressed="true"] {
+    background: var(--color-brand);
+    color: var(--color-header-text);
+}
+
+.persons-page .persons-letter-filter button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.persons-page .persons-letter-filter button:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+}
+
+.persons-page .persons-list .persons-list-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e5e5e5;
+
+    &:first-child {
+        padding-top: 0;
+    }
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.persons-page .persons-list-item-content {
+    flex: 1 1 20rem;
+    min-width: 0;
+
+    h3 {
+        font-size: 1.125rem;
+        font-weight: 700;
+    }
+
+    .role-labels {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2rem;
+        margin: 0.25rem 0;
+    }
+}
+
+.persons-page .role-label {
     display: inline-block;
     border-radius: .2rem;
-    background-color: var(--color-support-001);
-    color: var(--color-header-text);
-    font-size: .8em;
-    padding: 0.2rem 0.4rem;
+    background-color: #e5e5e5;
+    color: #333;
+    font-family: "Lato", sans-serif;
+    font-size: .75rem;
+    font-weight: 400;
+    padding: 0.1rem 0.35rem;
     margin-right: 0.2rem;
+    vertical-align: middle;
+}
+
+/* Right column: link to the search page with the person's URIs below it */
+.persons-page .persons-list-item-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+    max-width: 100%;
+}
+
+/* Styled like the "clear filters" button of the search page (faceted-search-react SelectedFacets) */
+.persons-page .persons-view-codices {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    background-color: #f5f5f5;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 150ms;
+}
+
+.persons-page .persons-view-codices:hover {
+    background-color: #e5e5e5;
+}
+
+.persons-page .persons-view-codices:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+}
+
+.persons-page .persons-uris {
+    color: #737373;
+    font-size: 0.75rem;
+    text-align: right;
+    overflow-wrap: anywhere;
 }
