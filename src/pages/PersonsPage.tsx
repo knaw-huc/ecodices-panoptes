@@ -1,4 +1,5 @@
 import {getRouteApi, Link} from '@tanstack/react-router'
+import usePageTitle from '../hooks/usePageTitle'
 
 interface Person {
     id: string
@@ -8,6 +9,8 @@ interface Person {
 }
 
 export function PersonsPage() {
+    usePageTitle('title.persons')
+
     const routeApi = getRouteApi("/persons")
 
     const {persons} = routeApi.useLoaderData()
