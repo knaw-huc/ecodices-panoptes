@@ -25,9 +25,5 @@
   "panoptes.noValue": "Geen waarde",
   "panoptes.yes": "Ja",
   "panoptes.no": "Nee",
-  "panoptes.mainSiteNavigation": "Hoofdnavigatie",
-  "skipLink.label": "Ga naar hoofdinhoud",
-  "title.site": "eCodicesNL",
-  "title.search": "Handschriften zoeken",
-  "title.persons": "Personenindex"
+  "panoptes.mainSiteNavigation": "Hoofdnavigatie"
 }
