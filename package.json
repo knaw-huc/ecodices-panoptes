@@ -14,7 +14,7 @@
     "@iiif/parser": "^2.2.10",
     "@knaw-huc/panoptes-react": "^0.0.18",
     "@knaw-huc/panoptes-react-blocks": "^0.0.13",
-    "i18next": "^25.10.5",
+    "i18next": "^26.3.4",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },
