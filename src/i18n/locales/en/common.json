@@ -222,5 +222,8 @@
   "screens.manuscript-details.history.Source.History.Acquisition.PersName.info": "",
   "screens.manuscript-details.history.Source.History.Provenance.PersName.info": "",
   "screens.manuscript-details.contents.Colophon.Person.info": "",
-  "screens.manuscript-details.physical.Source.PhysDesc.BindingDesc.Person.info": ""
+  "screens.manuscript-details.physical.Source.PhysDesc.BindingDesc.Person.info": "",
+  "skipLink.label": "Skip to main content",
+  "title.site": "eCodicesNL",
+  "title.persons": "Person index"
 }

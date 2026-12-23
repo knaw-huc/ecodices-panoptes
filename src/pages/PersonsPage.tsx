@@ -1,5 +1,6 @@
 import {createContext, useContext, useMemo, useState} from 'react'
 import {getRouteApi, Link} from '@tanstack/react-router'
+import usePageTitle from '../hooks/usePageTitle'
 import {usePanoptes} from '@knaw-huc/panoptes-react'
 import {
     Facet,
@@ -38,6 +39,8 @@ function useTranslation() {
 }
 
 export function PersonsPage() {
+    usePageTitle('title.persons')
+
     const {persons}: { persons: Person[] } = routeApi.useLoaderData()
     const {translateFn, locale} = usePanoptes()
     const translate = useTranslation()
