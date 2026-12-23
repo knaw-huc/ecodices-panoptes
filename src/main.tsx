@@ -21,7 +21,6 @@ import PageStructureBlockRenderer from "./components/blocks/pageStructure";
 import EcodicesDetail from "./components/EcodicesDetail";
 import {createRoute} from '@tanstack/react-router';
 import {PersonsPage} from "./pages/PersonsPage.tsx";
-import {SearchPage} from "./pages/SearchPage.tsx";
 import {initSkipLink} from "./skipLink.ts";
 
 const panoptesUrl = '$VITE_PANOPTES_URL';
@@ -89,7 +88,6 @@ const root = createPanoptesRoot<IIIFResultCardProps>(document.getElementById('ro
         }
     ],
     translateFn: createTranslate(),
-    searchComponent: SearchPage,
     detailComponent: EcodicesDetail,
     resultCardRenderer: (result, link) => <IIIFResultCard {...result} link={link}/>,
     blocks: blocks,

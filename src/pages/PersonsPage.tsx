@@ -41,7 +41,6 @@ function useTranslation() {
 export function PersonsPage() {
     usePageTitle('title.persons')
 
-    const routeApi = getRouteApi("/persons")
     const {persons}: { persons: Person[] } = routeApi.useLoaderData()
     const {translateFn, locale} = usePanoptes()
     const translate = useTranslation()
